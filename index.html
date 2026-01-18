@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 3D地球课堂点名系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 3D地球容器 -->
+        <div id="earth-container"></div>
+
+        <!-- 主面板 -->
+        <div class="main-panel">
+            <h1>🌍 课堂点名系统</h1>
+
+            <!-- 学生信息显示 -->
+            <div class="student-display" id="studentDisplay">
+                <div class="student-name" id="studentName">准备点名...</div>
+                <div class="student-info" id="studentInfo"></div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">🎲 开始点名</button>
+                <button id="stopBtn" class="btn btn-danger" style="display: none;">⏹️ 停止</button>
+            </div>
+
+            <!-- 签到状态选择 -->
+            <div class="attendance-panel" id="attendancePanel" style="display: none;">
+                <h3>请选择签到状态</h3>
+                <div class="attendance-buttons">
+                    <button class="btn btn-success" data-status="present">✅ 出席</button>
+                    <button class="btn btn-warning" data-status="late">⏰ 迟到</button>
+                    <button class="btn btn-secondary" data-status="absent">❌ 缺席</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <!-- 学生管理 -->
+            <div class="panel">
+                <h2>📋 学生名单</h2>
+                <div class="panel-actions">
+                    <input type="file" id="csvInput" accept=".csv" style="display: none;">
+                    <button id="importBtn" class="btn btn-small">📥 导入CSV</button>
+                    <button id="clearStudentsBtn" class="btn btn-small btn-danger">🗑️ 清空名单</button>
+                </div>
+                <div class="stats" id="studentStats">
+                    总人数: <span id="totalStudents">0</span>
+                </div>
+                <div class="student-list" id="studentList"></div>
+            </div>
+
+            <!-- 签到记录 -->
+            <div class="panel">
+                <h2>📊 签到记录</h2>
+                <div class="panel-actions">
+                    <input type="date" id="filterDate" class="date-input">
+                    <button id="exportBtn" class="btn btn-small">📤 导出CSV</button>
+                    <button id="clearRecordsBtn" class="btn btn-small btn-danger">🗑️ 清空记录</button>
+                </div>
+                <div class="stats" id="attendanceStats">
+                    今日: 出席 <span id="todayPresent">0</span> |
+                    迟到 <span id="todayLate">0</span> |
+                    缺席 <span id="todayAbsent">0</span>
+                </div>
+                <div class="record-list" id="recordList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
